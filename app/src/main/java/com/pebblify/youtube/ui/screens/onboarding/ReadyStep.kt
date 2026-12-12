@@ -2,6 +2,26 @@ package com.pebblify.youtube.ui.screens.onboarding
 
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.pebble
+import com.pebblify.youtube.ui.screens.settings.about.TelegramChannelCard
+import com.pebblify.youtube.ui.screens.settings.about.TELEGRAM_CHANNEL_URL
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -98,6 +118,56 @@ internal fun ReadyStep(
                     icon = Icons.Filled.MoveToInbox,
                 ) { onEdit(OnboardingStep.IMPORT) }
             }
+        }
+
+        // Who made it, and how to reach them. The last thing on the last step, where someone who has
+        // just finished setting up is most likely to read it.
+        Spacer(Modifier.height(28.dp))
+        Text(
+            text = stringResource(R.string.onboarding_made_by),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(8.dp))
+        DeveloperCard()
+        Spacer(Modifier.height(8.dp))
+        val uri = LocalUriHandler.current
+        TelegramChannelCard(onJoin = { runCatching { uri.openUri(TELEGRAM_CHANNEL_URL) } })
+    }
+}
+
+/** The developer: portrait, name, and what they did. */
+@Composable
+private fun DeveloperCard() {
+    val pal = pebble
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(pal.card)
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Image(
+            painter = painterResource(R.drawable.dev_avatar),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.size(52.dp).clip(CircleShape),
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = stringResource(R.string.about_creator_name),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = pal.ink,
+            )
+            Text(
+                text = stringResource(R.string.settings_creator_role),
+                style = MaterialTheme.typography.bodySmall,
+                color = pal.muted,
+            )
         }
     }
 }

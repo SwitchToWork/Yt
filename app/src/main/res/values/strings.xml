@@ -5811,4 +5811,5 @@
     <string name="about_telegram">Telegram</string>
     <string name="about_telegram_handle">@WorkFluentlySupport</string>
     <string name="about_telegram_join">Join</string>
+    <string name="onboarding_made_by">Made by</string>
 </resources>
