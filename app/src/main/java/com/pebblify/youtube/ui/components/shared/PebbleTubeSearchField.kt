@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -93,7 +94,9 @@ fun PebbleTubeSearchField(
     val view = LocalView.current
     var keyboardRequested by remember { mutableStateOf(false) }
     val interactionSource = remember { MutableInteractionSource() }
-    val shape = MaterialTheme.shapes.extraLarge
+    // A true pill, not Material's 28dp corner: Pebble rounds everything that is not a card all the
+    // way over, and at this height a 28dp corner reads as a rounded rectangle.
+    val shape = RoundedCornerShape(percent = 50)
     Surface(
         modifier =
             modifier
