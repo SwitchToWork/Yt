@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -82,7 +84,9 @@ internal fun TelegramChannelCard(onJoin: () -> Unit) {
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = pal.ink,
-                maxLines = 1,
+                // Two lines, not one: the channel's own name is longer than a phone can hold beside
+                // the button, and half a name is worse than a taller card.
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
@@ -100,6 +104,9 @@ internal fun TelegramChannelCard(onJoin: () -> Unit) {
             onClick = onJoin,
             colors = ButtonDefaults.buttonColors(containerColor = pal.accent, contentColor = pal.onAccent),
             shape = RoundedCornerShape(PebbleDim.pill),
+            // A pill the width of its word, not the width Material reserves for a button.
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            modifier = Modifier.defaultMinSize(minWidth = 1.dp, minHeight = 1.dp),
         ) {
             Text(stringResource(R.string.about_telegram_join), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
         }
