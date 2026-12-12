@@ -1,11 +1,15 @@
 package com.pebblify.youtube.ui.components.shared
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -13,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -21,6 +26,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.pebble
 import coil3.compose.AsyncImage
 
 private val EntityImageSize = 28.dp
@@ -46,9 +53,17 @@ fun PebbleSuggestionRow(
     onTrailingClick: (() -> Unit)? = null,
 ) {
     val label = remember(text, query) { emphasiseCompletion(text, query) }
+    // A slab with air around it, like every other row group in Pebble. As a bare ListItem the rows
+    // ran edge to edge and met each other at square corners, which is the one shape the language
+    // does not use.
     ListItem(
         onClick = onClick,
-        modifier = modifier,
+        modifier =
+            modifier
+                .padding(horizontal = 12.dp, vertical = 3.dp)
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(pebble.card),
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         leadingContent = {
             if (leadingImageUrl.isNullOrBlank()) {
                 Icon(imageVector = leadingIcon, contentDescription = null)
