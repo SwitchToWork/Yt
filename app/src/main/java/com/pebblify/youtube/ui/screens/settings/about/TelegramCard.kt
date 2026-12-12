@@ -35,6 +35,11 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 import com.pebblify.youtube.ui.pebble.pebble
 import androidx.compose.foundation.shape.RoundedCornerShape
 
+/** The last channel read, so a card that scrolls back into view draws at once. */
+internal object TelegramChannelCache {
+    var last: TelegramChannel? = null
+}
+
 /**
  * The support channel: its own picture, name and member count, and a way in.
  *
@@ -45,7 +50,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 @Composable
 internal fun TelegramChannelCard(onJoin: () -> Unit) {
     val pal = pebble
-    val channel by produceState<TelegramChannel?>(initialValue = null) { value = fetchTelegramChannel() }
+    // Seeded from the last read, so scrolling the card off and back does not blank it while the page
+    // is fetched again: the picture and the count are already known.
+    val channel by produceState<TelegramChannel?>(initialValue = TelegramChannelCache.last) {
+        val fresh = fetchTelegramChannel()
+        if (fresh != null) TelegramChannelCache.last = fresh
+        value = fresh ?: TelegramChannelCache.last
+    }
 
     Row(
         modifier =
